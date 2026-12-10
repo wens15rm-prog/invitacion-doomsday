@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10090d">
+<title>Una misión especial | Avengers: Doomsday</title>
+<style>
+:root{--red:#e33b37;--gold:#e8b84d;--ink:#09090d;--panel:#1b1419;--muted:#cbbaba}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#542026 0%,#1b1017 36%,#08080c 78%);color:#f8eeee;font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+.shell{width:min(100%,540px);border:1px solid #713333;border-radius:24px;overflow:hidden;background:rgba(9,9,13,.96);box-shadow:0 24px 80px #000b}
+.top{padding:17px 20px;background:#180d11;border-bottom:1px solid #42242a}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#e44a43;font-size:11px;font-weight:bold;letter-spacing:1.6px}
+.badge{border:1px solid #a53b3b;border-radius:30px;padding:6px 10px;color:#ffaaa5;font-size:10px}
+.track{height:4px;background:#432326;border-radius:20px;margin-top:14px;overflow:hidden}
+.fill{height:100%;width:20%;background:linear-gradient(90deg,#9c2427,#f05a4f);transition:width .35s}
+.counter{font-size:10px;color:#ad9999;letter-spacing:1.4px;margin-top:8px}
+.screen{display:none;padding:27px 25px 30px;text-align:center;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.hero{height:190px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:linear-gradient(145deg,#090a10,#281016 48%,#701f24);border:1px solid #5b292d}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.hero:before{width:230px;height:230px;background:radial-gradient(circle,#b92e2e88,transparent 68%);left:-65px;top:-100px}
+.hero:after{width:250px;height:250px;background:radial-gradient(circle,#e8a43a44,transparent 68%);right:-90px;bottom:-130px}
+.hero .symbol{position:relative;z-index:1;font-size:76px;text-shadow:0 0 28px #ef3d35aa}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#e8b84d;font-weight:bold}
+h1{font-size:clamp(30px,8vw,46px);line-height:1;margin:9px 0;color:#f7e9e5;letter-spacing:2px}
+h1.red{color:#e33b37}
+h2{font-size:22px;line-height:1.25;margin:12px 0;color:#fff}
+p{color:#d6c8c8;line-height:1.65;font-size:15px}
+.small{font-size:12px;color:#ad9999}
+.panel{background:linear-gradient(145deg,#24191f,#171217);border:1px solid #563039;border-radius:15px;padding:18px;text-align:left;margin:18px 0}
+.panel p{margin:7px 0}
+.highlight{color:#f06a61;font-weight:bold}
+.details{display:grid;gap:0}
+.detail{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid #493238}
+.detail:last-child{border:0}
+.ico{font-size:22px;width:30px;text-align:center}
+.label{font-size:10px;letter-spacing:1.6px;color:#bba6a6;margin-bottom:4px}
+.value{font-weight:bold;color:#fff;font-size:15px}
+.quote{border:1px solid #873a3a;border-radius:15px;padding:19px;background:#1b1218;margin:18px 0}
+.quote strong{display:block;color:#e44a43;letter-spacing:1px;margin-bottom:10px}
+.quote blockquote{font-size:20px;line-height:1.45;margin:0;color:#fff;font-weight:bold}
+button{width:100%;border:0;border-radius:12px;padding:16px 18px;font-size:14px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.primary{background:linear-gradient(100deg,#a9272b,#ed5147);color:white;box-shadow:0 8px 24px #c52d3033}
+.accept{background:linear-gradient(100deg,#1b814c,#35b96c);color:#fff;font-size:17px;padding:19px}
+.gold{color:var(--gold)}
+.ticket{border:1px dashed #a97940;background:#21191d;border-radius:15px;padding:17px;text-align:left;margin:18px 0}
+.tickethead{text-align:center;color:#e8b84d;font-weight:bold;letter-spacing:2px;margin-bottom:15px}
+.ticketrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #493238;font-size:13px}
+.ticketrow:last-child{border:0}
+.ticketrow span:first-child{color:#b9a6a6}
+.finalquote{font-size:clamp(24px,6vw,32px);font-weight:bold;letter-spacing:1px;color:#fff;margin:12px 0}
+.footer{background:#180d11;padding:14px 20px;display:flex;justify-content:space-between;color:#927d7d;font-size:10px;letter-spacing:1px}
+@media(max-width:420px){body{padding:10px}.screen{padding:22px 17px}.hero{height:155px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="topline"><span>◈ S.H.I.E.L.D. // TRANSMISIÓN</span><span class="badge">CONFIDENCIAL</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="counter" id="counter">ARCHIVO 001 / 005</div>
+  </header>
+
+  <section class="screen active" data-step="0">
+    <div class="hero"><div class="symbol">⛨</div></div>
+    <div class="eyebrow">MARVEL STUDIOS PRESENTA</div>
+    <h1>AVENGERS</h1><h1 class="red">DOOMSDAY</h1>
+    <h2>EL FIN SE ACERCA...</h2>
+    <p>Se ha detectado una amenaza de nivel máximo. Una misión especial requiere tu presencia.</p>
+    <div class="badge">ACCESO RESTRINGIDO</div>
+    <button class="primary" onclick="go(1)" style="margin-top:22px">INICIAR TRANSMISIÓN →</button>
+  </section>
+
+  <section class="screen" data-step="1">
+    <div class="hero"><div class="symbol">📡</div></div>
+    <div class="eyebrow">MENSAJE ENTRANTE</div>
+    <h2>MENSAJE DE S.H.I.E.L.D.</h2>
+    <div class="panel">
+      <p>«Hemos reunido a los mejores héroes para enfrentar una amenaza que podría cambiar el destino del universo.</p>
+      <p class="highlight">Pero falta alguien en nuestro equipo...</p>
+      <p>Alguien especial, alguien que no puede faltar en esta aventura».</p>
+    </div>
+    <h2 class="red">ESA PERSONA ERES TÚ.</h2>
+    <p class="small">La misión no estará completa sin ti.</p>
+    <button class="primary" onclick="go(2)">DESCUBRIR LA MISIÓN →</button>
+  </section>
+
+  <section class="screen" data-step="2">
+    <div class="hero"><div class="symbol">🎬</div></div>
+    <div class="eyebrow">OPERACIÓN: CITA DE CINE</div>
+    <h1 class="red" style="font-size:34px">TU PRÓXIMA MISIÓN</h1>
+    <h2>¡TENEMOS UNA CITA!</h2>
+    <p>Esta vez no tendremos que salvar el universo. Solo disfrutar de una aventura juntos viendo <b>Avengers: Doomsday</b>.</p>
+    <div class="panel details">
+      <div class="detail"><div class="ico">📍</div><div><div class="label">DESTINO</div><div class="value">Cinemark Huancayo</div></div></div>
+      <div class="detail"><div class="ico">📅</div><div><div class="label">FECHA</div><div class="value">16 de diciembre de 2026</div></div></div>
+      <div class="detail"><div class="ico">🦸</div><div><div class="label">EQUIPO</div><div class="value">Tú y yo, juntos con los Vengadores.</div></div></div>
+    </div>
+    <button class="primary" onclick="go(3)">CONTINUAR MISIÓN →</button>
+  </section>
+
+  <section class="screen" data-step="3">
+    <div class="hero"><div class="symbol">❤️</div></div>
+    <div class="eyebrow">PROTOCOLO DEL EQUIPO</div>
+    <h2>UN ÚLTIMO MENSAJE...</h2>
+    <div class="quote">
+      <strong>PROTOCOLO DEL EQUIPO</strong>
+      <blockquote>«Si hay que llorar, lloraremos juntos; si hay que reír, también. Y si el mundo se acaba, al menos quiero estar a tu lado».</blockquote>
+    </div>
+    <p>Porque no importa qué tan épica sea la película, mi parte favorita será compartirla contigo. ❤️</p>
+    <h2>¿ACEPTAS ESTA MISIÓN?</h2>
+    <div class="panel" style="text-align:center">
+      <strong class="highlight">NO PUEDES RECHAZAR ESTO...</strong>
+      <p>¡Sino perderemos! Y no podemos dejar que el universo caiga justo cuando tenemos una cita pendiente. 😭</p>
+    </div>
+    <button class="accept" onclick="go(4)">¡ACEPTO, VAMOS! ❤️</button>
+  </section>
+
+  <section class="screen" data-step="4">
+    <div class="hero"><div class="symbol">🦾</div></div>
+    <div class="badge">MISIÓN ACEPTADA</div>
+    <h1 class="gold" style="font-size:34px;margin-top:18px">¡NOS VEMOS EN EL CINE!</h1>
+    <div class="ticket">
+      <div class="tickethead">✦ ENTRADA ESPECIAL ✦</div>
+      <div class="ticketrow"><span>PELÍCULA</span><b>Avengers: Doomsday</b></div>
+      <div class="ticketrow"><span>FECHA</span><b>16/12/2026</b></div>
+      <div class="ticketrow"><span>LUGAR</span><b>Cinemark Huancayo</b></div>
+      <div style="text-align:center;padding-top:14px;color:#fff;font-weight:bold">TÚ, YO Y LOS VENGADORES. ❤️</div>
+    </div>
+    <p>La mejor parte de esta misión será tenerte a mi lado.</p>
+    <div style="height:1px;background:#693333;margin:18px 0"></div>
+    <div class="finalquote">«TE AMO TRES MILLONES»</div>
+    <h2 class="gold" style="font-size:17px">— Tony Stark</h2>
+    <p class="small">LA MEJOR MISIÓN SERÁ VIVIRLA CONTIGO.</p>
+    <div class="badge">TRANSMISIÓN FINALIZADA</div>
+    <button class="primary" onclick="go(0)" style="margin-top:20px">↻ VOLVER AL INICIO</button>
+  </section>
+
+  <footer class="footer"><span>STARK INDUSTRIES</span><span>EARTH-616</span></footer>
+</main>
+<script>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',Number(s.dataset.step)===n));
+  document.getElementById('fill').style.width=((n+1)*20)+'%';
+  document.getElementById('counter').textContent='ARCHIVO '+String(n+1).padStart(3,'0')+' / 005';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
